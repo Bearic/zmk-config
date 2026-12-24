@@ -1,10 +1,18 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/outputs.h>
 
 / {
+	macros {
+		macro1: macro1 {
+			compatible = "zmk,behavior-macro";
+			#binding-cells = <0>;
+			bindings = <$ &kp N3 &kp Z &kp N8 &kp C &kp N1 &kp N &kp LS(A) &kp
+				LS(X) &kp LS(F) &kp Q &kp LS(B)>;
+		};
+	};
+	
     keymap {
         compatible = "zmk,keymap";
 
@@ -29,8 +37,8 @@
         raise_layer {
             bindings = <
 &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DEL
-&trans    &kp KP_MULTIPLY &kp KP_MINUS &kp KP_PLUS &kp LBRC &kp RBRC   &kp PSCRN &rgb_ug RGB_TOG &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_SPI &kp RET
-&kp BSLH  &kp PIPE &kp UNDER &kp EQUAL &kp LBKT &kp RBKT   &kp RET &rgb_ug RGB_EFF &rgb_ug RGB_EFR &rgb_ug RGB_BRD &rgb_ug RGB_SPD &trans
+&trans    &kp KP_MULTIPLY &kp KP_MINUS &kp KP_PLUS &kp LBRC &kp &none   &kp PSCRN &none &none &none &none &none &none &none &none &kp RET
+&kp BSLH  &kp PIPE &kp UNDER &kp EQUAL &kp LBKT &kp RBKT   &kp RET &none &none &none &none &none &none &none &none &trans
                            &mo 3 &trans &trans   &trans &trans &trans
             >;
         };
@@ -38,7 +46,7 @@
         adjust_layer {
             bindings = <
 &kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5   &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &bootloader
-&none   &kp LA(F12) &kp LA(LG(LEFT)) &none &kp LS(F6) &kp LC(LS(D))   &kp LC(LS(R)) &kp LG(LBKT) &kp LG(RBKT) &kp F11 &kp F12 &kp C_PP
+&macro1	&kp LA(F12) &kp LA(LG(LEFT)) &none &kp LS(F6) &kp LC(LS(D))   &kp LC(LS(R)) &kp LG(LBKT) &kp LG(RBKT) &kp F11 &kp F12 &kp C_PP
 &none   &kp LA(LG(F)) &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp LG(GRAVE)   &kp LC(LG(G)) &kp TAB &kp LS(TAB) &kp C_BRI_DN &kp C_BRI_UP &kp CAPS
                            &trans &trans &trans   &trans &trans &trans
             >;
