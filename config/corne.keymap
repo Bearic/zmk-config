@@ -8,7 +8,7 @@
 		macro1: macro1 {
 			compatible = "zmk,behavior-macro";
 			#binding-cells = <0>;
-			bindings = <$ &kp N3 &kp Z &kp N8 &kp C &kp N1 &kp N &kp LS(A) &kp
+			bindings = <&macro_tap &kp N3 &kp Z &kp N8 &kp C &kp N1 &kp N &kp LS(A) &kp
 				LS(X) &kp LS(F) &kp Q &kp LS(B)>;
 		};
 	};
@@ -36,10 +36,10 @@
 
         raise_layer {
             bindings = <
-&kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DEL
-&trans    &kp KP_MULTIPLY &kp KP_MINUS &kp KP_PLUS &kp LBRC &kp &none   &kp PSCRN &none &none &none &none &none &none &none &none &kp RET
-&kp BSLH  &kp PIPE &kp UNDER &kp EQUAL &kp LBKT &kp RBKT   &kp RET &none &none &none &none &none &none &none &none &trans
-                           &mo 3 &trans &trans   &trans &trans &trans
+&kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5					&kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DEL
+&trans    &kp KP_MULTIPLY &kp KP_MINUS &kp KP_PLUS &kp LBRC		&kp RBRC   &kp PSCRN &none &none &none &none &kp RET
+&kp BSLH  &kp PIPE &kp UNDER &kp EQUAL &kp LBKT &kp RBKT		&kp RET &none &none &none &none &trans
+                           &mo 3 &trans &trans					&trans &trans &trans
             >;
         };
 
